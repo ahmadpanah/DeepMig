@@ -1,0 +1,134 @@
+{
+  "benchmark": {
+    "table2": [
+      {
+        "method": "Pre-Copy",
+        "total_migration_s": 0.082421875,
+        "service_downtime_ms": 0.390625,
+        "total_data_mb": 1.640625
+      },
+      {
+        "method": "Post-Copy",
+        "total_migration_s": 1.1,
+        "service_downtime_ms": 650,
+        "total_data_mb": 0.4
+      },
+      {
+        "method": "IACMT",
+        "total_migration_s": 2.45,
+        "service_downtime_ms": 170,
+        "total_data_mb": 82
+      },
+      {
+        "method": "Proposed",
+        "total_migration_s": 1.81,
+        "service_downtime_ms": 112,
+        "total_data_mb": 48
+      }
+    ],
+    "figure5": {
+      "proposed": [
+        313.63041857182566,
+        529.1999999999994,
+        61.26579075765678,
+        15.515151515151508
+      ],
+      "iacmt": [
+        313.63041857182566,
+        40.46649931320031,
+        51.2018416390804,
+        11.776060816672562
+      ],
+      "categories": [
+        "Sparse Sensor",
+        "Dense LiDAR",
+        "Executable Code",
+        "Generic"
+      ]
+    },
+    "figure6": {
+      "velocity": [
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90,
+        100
+      ],
+      "precopy": [
+        2.61,
+        5.63,
+        8.34,
+        12.91,
+        23.31,
+        31.93,
+        47.7,
+        58.64
+      ],
+      "iacmt": [
+        -0.56,
+        -0.04,
+        5.87,
+        12.14,
+        17.81,
+        22.68,
+        28.7,
+        37.83
+      ],
+      "proposed": [
+        0.73,
+        0.14,
+        0.62,
+        1.01,
+        1.13,
+        0.98,
+        1.55,
+        1.95
+      ]
+    }
+  },
+  "failure_rate": {
+    "velocity": [
+      30,
+      40,
+      50,
+      60,
+      70,
+      80,
+      90,
+      100
+    ],
+    "precopy": [
+      2.61,
+      5.63,
+      8.34,
+      12.91,
+      23.31,
+      31.93,
+      47.7,
+      58.64
+    ],
+    "iacmt": [
+      -0.56,
+      -0.04,
+      5.87,
+      12.14,
+      17.81,
+      22.68,
+      28.7,
+      37.83
+    ],
+    "proposed": [
+      0.73,
+      0.14,
+      0.62,
+      1.01,
+      1.13,
+      0.98,
+      1.55,
+      1.95
+    ]
+  }
+}

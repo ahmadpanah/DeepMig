@@ -1,0 +1,79 @@
+# DeepMig Configuration
+# Paper: "Robust Service Migration for Autonomous Vehicles Leveraging Deep Learning and Cooperative V2V Protocols"
+
+environment:
+  area_km: 2.0                    # Manhattan grid size (2km x 2km)
+  num_edge_servers: 3
+  num_vehicles: 20
+  velocity_min_kmh: 30
+  velocity_max_kmh: 100
+  bandwidth_min_mbps: 10
+  bandwidth_max_mbps: 50
+  simulation_time_s: 300
+  seed: 42
+
+mobility:
+  model: "krauss"                  # SUMO car-following model
+  v2i_range_m: 500
+  v2v_range_m: 150
+
+network:
+  channel_model: "nakagami"        # Nakagami-m fading
+  path_loss_exponent: 3.5
+  nakagami_m: 2.0
+  noise_power_dbm: -100
+  latency_target_ms: 20           # SLA requirement
+
+container:
+  memory_size_mb: 200
+  page_size_kb: 4
+  checkpoint_interval_s: 0.1
+  categories: ["sensor", "lidar", "code", "generic"]
+
+lstm:
+  input_size: 8                   # Feature vector dimension
+  hidden_size: 64
+  num_layers: 2
+  dropout: 0.2
+  window_size: 10                 # T_window historical steps
+  prediction_threshold: 0.65      # theta_pred
+  learning_rate: 0.001
+  batch_size: 128
+  epochs: 50
+
+autoencoder:
+  latent_dim: 32
+  encoder_layers: [256, 128, 64]
+  decoder_layers: [64, 128, 256]
+  lambda_reg: 0.001               # sparsity regularization
+  learning_rate: 0.001
+  epochs: 30
+
+drl:
+  algorithm: "PPO"                # PPO or DQN
+  state_dim: 7                    # [BW, SNR, velocity, queue_len, dirty_pages, elapsed, pred_active_ratio]
+  action_dim: 3                   # [Wait, Continue Precopy, Stop-and-Copy]
+  gamma: 0.99
+  lr_actor: 0.0003
+  lr_critic: 0.001
+  clip_epsilon: 0.2
+  entropy_coeff: 0.01
+  episodes: 500
+  # Reward weights
+  alpha: 1.0    # downtime penalty
+  beta: 0.5     # total migration time penalty
+  gamma_reward: 10.0  # success bonus
+  delta: 0.1    # precopy iteration tax
+  epsilon_fail: 20.0  # failure penalty
+
+compression:
+  zstd_level: 3                   # Zstandard compression level
+  rle_min_run: 3
+
+merkle:
+  chunk_size_kb: 64
+  hash_algorithm: "sha256"
+
+v2v:
+  max_relay_hops: 2
+  relay_buffer_mb: 50
